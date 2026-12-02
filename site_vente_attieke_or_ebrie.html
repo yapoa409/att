@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Or d'Ébrié | Attiéké Authentique de Côte d'Ivoire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ebrie: {
+              blue: '#0D2C54',
+              blueDark: '#071A34',
+              blueLight: '#174682',
+              gold: '#F5B800',
+              goldHover: '#D9A200',
+              goldLight: '#FFF5D6',
+              cream: '#FFFDF7'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .pattern-bg {
+      background-color: #0D2C54;
+      background-image: radial-gradient(#F5B800 0.75px, transparent 0.75px), radial-gradient(#F5B800 0.75px, #0D2C54 0.75px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+    }
+  </style>
+</head>
+<body class="bg-ebrie-cream text-slate-800 font-sans antialiased selection:bg-ebrie-gold selection:text-ebrie-blue">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-ebrie-gold text-ebrie-blue text-xs sm:text-sm font-bold py-2 px-4 text-center tracking-wide">
+    🚚 Livraison offerte à Abidjan dès 15 000 FCFA d'achat • Expédition internationale sous vide disponible !
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-ebrie-blue/95 backdrop-blur-md text-white shadow-lg border-b border-ebrie-blueLight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-ebrie-gold flex items-center justify-center text-ebrie-blue font-serif font-extrabold text-2xl shadow-md group-hover:scale-105 transition">
+          É
+        </div>
+        <div>
+          <span class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-white block leading-none">L'Or d'Ébrié</span>
+          <span class="text-[11px] uppercase tracking-widest text-ebrie-gold font-semibold">Attiéké d'Excellence</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold">
+        <a href="#boutique" class="hover:text-ebrie-gold transition">Boutique</a>
+        <a href="#savoir-faire" class="hover:text-ebrie-gold transition">Savoir-Faire</a>
+        <a href="#conservation" class="hover:text-ebrie-gold transition">Conservation & Préparation</a>
+        <a href="#livraison" class="hover:text-ebrie-gold transition">Livraison & Tarifs</a>
+        <a href="#faq" class="hover:text-ebrie-gold transition">FAQ</a>
+      </nav>
+
+      <!-- Cart & CTA -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleCart()" class="relative bg-ebrie-gold hover:bg-ebrie-goldHover text-ebrie-blue font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 transition shadow-md cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span class="hidden sm:inline">Panier</span>
+          <span id="cart-count" class="bg-ebrie-blue text-ebrie-gold text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden p-2 rounded-lg text-ebrie-gold hover:bg-ebrie-blueLight">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ebrie-blueDark px-4 pt-2 pb-5 space-y-2 border-t border-ebrie-blueLight">
+      <a href="#boutique" onclick="this.parentElement.classList.add('hidden')" class="block py-2 text-sm font-semibold hover:text-ebrie-gold">Boutique</a>
+      <a href="#savoir-faire" onclick="this.parentElement.classList.add('hidden')" class="block py-2 text-sm font-semibold hover:text-ebrie-gold">Savoir-Faire</a>
+      <a href="#conservation" onclick="this.parentElement.classList.add('hidden')" class="block py-2 text-sm font-semibold hover:text-ebrie-gold">Conservation & Préparation</a>
+      <a href="#livraison" onclick="this.parentElement.classList.add('hidden')" class="block py-2 text-sm font-semibold hover:text-ebrie-gold">Livraison & Tarifs</a>
+      <a href="#faq" onclick="this.parentElement.classList.add('hidden')" class="block py-2 text-sm font-semibold hover:text-ebrie-gold">FAQ</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-ebrie-blue text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pattern-bg"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 bg-ebrie-blueLight/80 border border-ebrie-gold/40 text-ebrie-gold px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+          <span>🇨🇮</span> 100% Manioc Frais de Dabou & Jacqueville • Sans Conservateurs
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+          Le goût authentique du vrai <span class="text-ebrie-gold underline decoration-ebrie-gold/40 underline-offset-8">Attiéké Ivoirien</span>, livré chez vous.
+        </h1>
+        <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Grains souples, parfum délicat de fermentation maîtrisée, zéro acidité excessive. Du petit grain traditionnel à l'Agbodjama royal en passant par nos sachets sous vide pour vos voyages, commandez en 2 clics.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#boutique" class="bg-ebrie-gold hover:bg-ebrie-goldHover text-ebrie-blue font-extrabold px-7 py-4 rounded-xl shadow-lg shadow-ebrie-gold/20 transition transform hover:-translate-y-0.5">
+            Commander mon Attiéké
+          </a>
+          <a href="#livraison" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-7 py-4 rounded-xl transition">
+            Tarifs & Zones de Livraison
+          </a>
+        </div>
+        <!-- Trust Metrics -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-xl">
+          <div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-ebrie-gold">100%</p>
+            <p class="text-xs text-slate-300">Naturel & Artisanal</p>
+          </div>
+          <div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-ebrie-gold">2h - 24h</p>
+            <p class="text-xs text-slate-300">Livraison Express Abidjan</p>
+          </div>
+          <div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-ebrie-gold">4.9/5</p>
+            <p class="text-xs text-slate-300">+2 400 clients satisfaits</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Highlight Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-gradient-to-br from-ebrie-gold to-amber-500 p-1.5 rounded-3xl shadow-2xl">
+          <div class="bg-ebrie-blueDark rounded-[22px] p-6 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between">
+              <span class="bg-ebrie-gold text-ebrie-blue text-xs font-extrabold uppercase px-3 py-1 rounded-full">Best-Seller</span>
+              <span class="text-ebrie-gold text-sm font-bold">Frais du jour ✨</span>
+            </div>
+            <!-- SVG Stylized Bowl of Attiéké -->
+            <div class="bg-ebrie-blue rounded-2xl p-6 flex flex-col items-center justify-center border border-ebrie-blueLight">
+              <svg class="w-40 h-40" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="88" fill="#174682" fill-opacity="0.45"/>
+                <path d="M32 105C32 146 62 172 100 172C138 172 168 146 168 105H32Z" fill="#F5B800"/>
+                <path d="M38 105C45 72 155 72 162 105H38Z" fill="#FFF3C4"/>
+                <circle cx="72" cy="92" r="4" fill="#F5B800"/>
+                <circle cx="95" cy="86" r="5" fill="#F5B800"/>
+                <circle cx="118" cy="91" r="4" fill="#F5B800"/>
+                <circle cx="134" cy="98" r="3.5" fill="#F5B800"/>
+                <circle cx="84" cy="98" r="3.5" fill="#E6A800"/>
+                <circle cx="108" cy="98" r="4" fill="#E6A800"/>
+                <path d="M75 64C75 56 82 52 82 44" stroke="#F5B800" stroke-width="3" stroke-linecap="round"/>
+                <path d="M100 60C100 52 107 48 107 40" stroke="#F5B800" stroke-width="3" stroke-linecap="round"/>
+                <path d="M125 64C125 56 132 52 132 44" stroke="#F5B800" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <p class="font-serif text-xl font-bold text-white mt-2">Pack Découverte Royal</p>
+              <p class="text-xs text-slate-300 text-center mt-1">1kg Agbodjama + 1kg Petit Grain + Huile Rouge Artisanale</p>
+            </div>
+            <div class="flex items-center justify-between pt-2">
+              <div>
+                <span class="text-xs text-slate-400 block">Prix du pack</span>
+                <span class="text-2xl font-extrabold text-ebrie-gold">3 500 FCFA</span>
+              </div>
+              <button onclick="addToCart('pack-decouverte', 'Pack Découverte Royal (2kg + Huile)', 3500, 'Pack Complet')" class="bg-ebrie-gold hover:bg-ebrie-goldHover text-ebrie-blue font-extrabold px-5 py-3 rounded-xl transition cursor-pointer">
+                + Ajouter
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Guarantees Strip -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-ebrie-goldLight text-ebrie-blue flex items-center justify-center shrink-0 font-bold text-xl">🌱</div>
+        <div>
+          <h3 class="font-bold text-ebrie-blue">Manioc Sélectionné</h3>
+          <p class="text-xs text-slate-600 mt-1">Cultivé sans engrais chimiques dans les terroirs lagunaires d'Ébrié.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-ebrie-goldLight text-ebrie-blue flex items-center justify-center shrink-0 font-bold text-xl">🧼</div>
+        <div>
+          <h3 class="font-bold text-ebrie-blue">Hygiène Irréprochable</h3>
+          <p class="text-xs text-slate-600 mt-1">Cuisson vapeur inox, séchage sous tunnel protégé et ensachage scellé.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-ebrie-goldLight text-ebrie-blue flex items-center justify-center shrink-0 font-bold text-xl">✈️</div>
+        <div>
+          <h3 class="font-bold text-ebrie-blue">Spécial Voyage & Diaspora</h3>
+          <p class="text-xs text-slate-600 mt-1">Conditionnement sous vide haute résistance : zéro odeur en soute.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-ebrie-goldLight text-ebrie-blue flex items-center justify-center shrink-0 font-bold text-xl">💳</div>
+        <div>
+          <h3 class="font-bold text-ebrie-blue">Paiement Flexible</h3>
+          <p class="text-xs text-slate-600 mt-1">Wave, Orange Money, MTN MoMo, Moov Money ou espèces à la livraison.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Section -->
+  <section id="boutique" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-ebrie-blue bg-ebrie-gold px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">Notre Catalogue</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-ebrie-blue mt-3">Choisissez votre variété d'Attiéké</h2>
+        <p class="text-slate-600 mt-2 max-w-2xl">Chaque variété répond à un usage précis : poisson braisé, garba, kedjenou, restauration ou exportation.</p>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="flex flex-wrap gap-2" id="filter-buttons">
+        <button onclick="filterProducts('all', this)" class="filter-btn active bg-ebrie-blue text-ebrie-gold font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">Tout voir</button>
+        <button onclick="filterProducts('frais', this)" class="filter-btn bg-white border border-slate-200 text-ebrie-blue hover:bg-ebrie-goldLight font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">Frais du jour</button>
+        <button onclick="filterProducts('voyage', this)" class="filter-btn bg-white border border-slate-200 text-ebrie-blue hover:bg-ebrie-goldLight font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">Sous vide / Voyage</button>
+        <button onclick="filterProducts('packs', this)" class="filter-btn bg-white border border-slate-200 text-ebrie-blue hover:bg-ebrie-goldLight font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">Packs & Grossistes</button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Products injected via JS -->
+    </div>
+  </section>
+
+  <!-- Savoir-Faire & Fabrication Steps -->
+  <section id="savoir-faire" class="bg-ebrie-blue text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-ebrie-blue bg-ebrie-gold px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">Traçabilité & Qualité</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold mt-3">Comment nous préparons votre Attiéké</h2>
+        <p class="text-slate-300 mt-3">Un savoir-faire ancestral transmis par nos coopératives de femmes productrices, allié à des normes sanitaires strictes.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div class="bg-ebrie-blueDark border border-ebrie-blueLight rounded-2xl p-6 relative">
+          <span class="w-9 h-9 rounded-full bg-ebrie-gold text-ebrie-blue font-extrabold flex items-center justify-center mb-4">1</span>
+          <h3 class="font-bold text-lg text-ebrie-gold">Récolte & Épluchage</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">Manioc doux récolté à maturité (12 mois), pelé et lavé à l'eau potable filtrée.</p>
+        </div>
+        <div class="bg-ebrie-blueDark border border-ebrie-blueLight rounded-2xl p-6 relative">
+          <span class="w-9 h-9 rounded-full bg-ebrie-gold text-ebrie-blue font-extrabold flex items-center justify-center mb-4">2</span>
+          <h3 class="font-bold text-lg text-ebrie-gold">Fermentation 48h</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">Broyage avec ferment naturel traditionnel pour obtenir ce goût subtil sans acidité piquante.</p>
+        </div>
+        <div class="bg-ebrie-blueDark border border-ebrie-blueLight rounded-2xl p-6 relative">
+          <span class="w-9 h-9 rounded-full bg-ebrie-gold text-ebrie-blue font-extrabold flex items-center justify-center mb-4">3</span>
+          <h3 class="font-bold text-lg text-ebrie-gold">Pressage & Roulage</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">Essorage hydraulique et semoulage manuel expert pour calibrer les grains (fin ou gros).</p>
+        </div>
+        <div class="bg-ebrie-blueDark border border-ebrie-blueLight rounded-2xl p-6 relative">
+          <span class="w-9 h-9 rounded-full bg-ebrie-gold text-ebrie-blue font-extrabold flex items-center justify-center mb-4">4</span>
+          <h3 class="font-bold text-lg text-ebrie-gold">Cuisson Vapeur</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">Cuisson douce à la vapeur d'eau dans des couscoussiers inox de qualité alimentaire.</p>
+        </div>
+        <div class="bg-ebrie-blueDark border border-ebrie-blueLight rounded-2xl p-6 relative">
+          <span class="w-9 h-9 rounded-full bg-ebrie-gold text-ebrie-blue font-extrabold flex items-center justify-center mb-4">5</span>
+          <h3 class="font-bold text-lg text-ebrie-gold">Ensachage Scellé</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">Refroidissement contrôlé et mise en sachet hermétique ou sous vide dès la sortie du feu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conservation, Nutritional Info & Preparation Guide -->
+  <section id="conservation" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <!-- Guide de Conservation -->
+      <div class="lg:col-span-7 bg-white rounded-3xl p-8 shadow-sm border border-slate-200 space-y-6">
+        <div class="inline-block bg-ebrie-goldLight text-ebrie-blue font-extrabold text-xs px-3 py-1 rounded-full uppercase">Guide Client</div>
+        <h2 class="font-serif text-3xl font-extrabold text-ebrie-blue">Conservation & Astuces de Réchauffage</h2>
+        <p class="text-sm text-slate-600">Pour profiter d'un attiéké toujours moelleux comme au premier jour, suivez nos recommandations selon votre mode de stockage :</p>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-ebrie-cream border border-ebrie-gold/50">
+            <h4 class="font-bold text-ebrie-blue flex items-center gap-2">🌡️ Température ambiante</h4>
+            <p class="text-xs text-slate-600 mt-1.5"><strong>3 à 4 jours</strong> dans un endroit sec et aéré (sachet frais non ouvert).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-ebrie-cream border border-ebrie-gold/50">
+            <h4 class="font-bold text-ebrie-blue flex items-center gap-2">❄️ Au Réfrigérateur (4°C)</h4>
+            <p class="text-xs text-slate-600 mt-1.5"><strong>Jusqu'à 14 jours</strong> dans son sachet hermétique bien refermé.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-ebrie-cream border border-ebrie-gold/50">
+            <h4 class="font-bold text-ebrie-blue flex items-center gap-2">🧊 Au Congélateur (-18°C)</h4>
+            <p class="text-xs text-slate-600 mt-1.5"><strong>Jusqu'à 6 mois</strong> sans aucune perte de texture ni de saveur.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-ebrie-cream border border-ebrie-gold/50">
+            <h4 class="font-bold text-ebrie-blue flex items-center gap-2">✈️ Version Déshydratée / Sous Vide</h4>
+            <p class="text-xs text-slate-600 mt-1.5"><strong>12 mois</strong> à température ambiante avant ouverture. Idéal export.</p>
+          </div>
+        </div>
+
+        <div class="bg-ebrie-blue text-white rounded-2xl p-5">
+          <h4 class="font-bold text-ebrie-gold text-sm uppercase tracking-wide mb-2">🔥 Comment réchauffer parfaitement votre Attiéké ?</h4>
+          <ul class="text-xs sm:text-sm space-y-2 text-slate-200">
+            <li>• <strong>Au micro-ondes (2 min) :</strong> Versez l'attiéké dans un bol, aspergez d'une cuillère à soupe d'eau, couvrez et chauffez 2 minutes à puissance moyenne. Égrenez à la fourchette.</li>
+            <li>• <strong>À la vapeur (5 min) :</strong> Placez dans un couscoussier au-dessus d'une eau frémissante pendant 5 minutes pour retrouver le moelleux d'origine.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Valeurs Nutritionnelles & Accords -->
+      <div class="lg:col-span-5 bg-ebrie-goldLight/60 rounded-3xl p-8 border border-ebrie-gold space-y-6">
+        <h3 class="font-serif text-2xl font-extrabold text-ebrie-blue">Valeurs Nutritionnelles (pour 100g)</h3>
+        <p class="text-xs text-slate-700">Naturellement sans gluten, riche en glucides complexes et très pauvre en matières grasses.</p>
+        <div class="bg-white rounded-2xl overflow-hidden border border-ebrie-gold/40 text-sm">
+          <div class="flex justify-between px-4 py-3 border-b border-slate-100">
+            <span class="font-medium text-slate-600">Énergie</span>
+            <span class="font-extrabold text-ebrie-blue">168 kcal</span>
+          </div>
+          <div class="flex justify-between px-4 py-3 border-b border-slate-100">
+            <span class="font-medium text-slate-600">Glucides</span>
+            <span class="font-extrabold text-ebrie-blue">39,5 g</span>
+          </div>
+          <div class="flex justify-between px-4 py-3 border-b border-slate-100">
+            <span class="font-medium text-slate-600">Fibres alimentaires</span>
+            <span class="font-extrabold text-ebrie-blue">2,1 g</span>
+          </div>
+          <div class="flex justify-between px-4 py-3 border-b border-slate-100">
+            <span class="font-medium text-slate-600">Protéines</span>
+            <span class="font-extrabold text-ebrie-blue">0,8 g</span>
+          </div>
+          <div class="flex justify-between px-4 py-3">
+            <span class="font-medium text-slate-600">Gluten & Allergènes</span>
+            <span class="font-extrabold text-emerald-700">0% (Sans Gluten)</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-ebrie-blue text-sm mb-2">🍽️ Nos suggestions d'accompagnement :</h4>
+          <div class="flex flex-wrap gap-2 text-xs font-semibold">
+            <span class="bg-white text-ebrie-blue px-3 py-1.5 rounded-lg border border-ebrie-gold/50">🐟 Poisson Braisé & Alloco</span>
+            <span class="bg-white text-ebrie-blue px-3 py-1.5 rounded-lg border border-ebrie-gold/50">🍗 Poulet Braisé / Kedjenou</span>
+            <span class="bg-white text-ebrie-blue px-3 py-1.5 rounded-lg border border-ebrie-gold/50">🥑 Avocat & Huile Rouge</span>
+            <span class="bg-white text-ebrie-blue px-3 py-1.5 rounded-lg border border-ebrie-gold/50">🌶️ Thon Frit (Garba)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Delivery Zones & Payment Methods -->
+  <section id="livraison" class="bg-white border-y border-slate-200 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-ebrie-blue bg-ebrie-gold px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">Logistique & Paiement</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-ebrie-blue mt-3">Zones de Livraison & Tarifs</h2>
+        <p class="text-slate-600 text-sm mt-2">Livraison le jour même pour toute commande passée avant 16h00 à Abidjan. Gratuite dès 15 000 FCFA.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Delivery Table -->
+        <div class="bg-ebrie-cream rounded-2xl border border-slate-200 overflow-hidden">
+          <div class="bg-ebrie-blue text-white px-6 py-4 font-bold flex justify-between items-center">
+            <span>Zone de destination</span>
+            <span class="text-ebrie-gold text-sm">Tarif / Délai</span>
+          </div>
+          <div class="divide-y divide-slate-200 text-sm">
+            <div class="px-6 py-4 flex justify-between items-center">
+              <div>
+                <p class="font-bold text-ebrie-blue">Zone 1 : Cocody, Plateau, Marcory, Treichville</p>
+                <p class="text-xs text-slate-500">Livraison express par coursier dédié</p>
+              </div>
+              <span class="font-extrabold text-ebrie-blue bg-ebrie-goldLight px-3 py-1 rounded-lg">1 000 FCFA (2h)</span>
+            </div>
+            <div class="px-6 py-4 flex justify-between items-center">
+              <div>
+                <p class="font-bold text-ebrie-blue">Zone 2 : Yopougon, Abobo, Koumassi, Port-Bouët, Adjamé</p>
+                <p class="text-xs text-slate-500">Livraison dans la journée</p>
+              </div>
+              <span class="font-extrabold text-ebrie-blue bg-ebrie-goldLight px-3 py-1 rounded-lg">1 500 FCFA (3h-4h)</span>
+            </div>
+            <div class="px-6 py-4 flex justify-between items-center">
+              <div>
+                <p class="font-bold text-ebrie-blue">Zone 3 : Bingerville, Grand-Bassam, Songon, Anyama</p>
+                <p class="text-xs text-slate-500">Départs groupés matin et après-midi</p>
+              </div>
+              <span class="font-extrabold text-ebrie-blue bg-ebrie-goldLight px-3 py-1 rounded-lg">2 000 FCFA (24h)</span>
+            </div>
+            <div class="px-6 py-4 flex justify-between items-center">
+              <div>
+                <p class="font-bold text-ebrie-blue">Intérieur du pays & International (DHL / Fret)</p>
+                <p class="text-xs text-slate-500">Bouaké, Yamoussoukro, San-Pédro, France, Canada, USA</p>
+              </div>
+              <span class="font-extrabold text-white bg-ebrie-blue px-3 py-1 rounded-lg">Sur devis / 48h-72h</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment & Customer Service Info -->
+        <div class="space-y-6">
+          <div class="bg-ebrie-blue text-white rounded-2xl p-6 sm:p-8">
+            <h3 class="font-serif text-2xl font-bold text-ebrie-gold mb-3">Moyens de Paiement Acceptés</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mb-5">Réglez vos achats en toute sécurité par Mobile Money ou à la réception de votre colis :</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-extrabold text-center">
+              <div class="bg-white text-ebrie-blue py-3 px-2 rounded-xl">📱 Wave CI</div>
+              <div class="bg-white text-ebrie-blue py-3 px-2 rounded-xl">🟠 Orange Money</div>
+              <div class="bg-white text-ebrie-blue py-3 px-2 rounded-xl">🟡 MTN MoMo</div>
+              <div class="bg-white text-ebrie-blue py-3 px-2 rounded-xl">🔵 Moov Money</div>
+              <div class="bg-white text-ebrie-blue py-3 px-2 rounded-xl">💵 Cash Livraison</div>
+              <div class="bg-white text-ebrie-blue py-3 px-2 rounded-xl">💳 Visa / Mastercard</div>
+            </div>
+          </div>
+
+          <div class="bg-ebrie-goldLight border border-ebrie-gold rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="font-bold text-ebrie-blue text-lg">Besoin d'une commande événementielle ?</h4>
+              <p class="text-xs text-slate-700 mt-1">Mariages, baptêmes, restaurants ou maquis : tarifs dégressifs à partir de 25 kg.</p>
+            </div>
+            <a href="https://wa.me/2250700000000" target="_blank" class="bg-ebrie-blue hover:bg-ebrie-blueDark text-ebrie-gold font-bold px-5 py-3 rounded-xl text-sm shrink-0 transition">
+              Discuter sur WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <h2 class="font-serif text-3xl font-extrabold text-ebrie-blue text-center mb-10">Ce que disent nos clients</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-ebrie-gold text-sm mb-2">★★★★★</div>
+        <p class="text-sm text-slate-700 italic">"L'Agbodjama est d'une souplesse incroyable ! Les grains se détachent tout seuls et il n'est pas du tout acide. Livré en 1h30 à Cocody Riviera."</p>
+        <p class="font-bold text-ebrie-blue text-xs mt-4">— Kouassi Mireille, Cocody</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-ebrie-gold text-sm mb-2">★★★★★</div>
+        <p class="text-sm text-slate-700 italic">"J'ai pris 10 kg sous vide avant mon vol pour Paris. Aucune odeur dans la valise et une fois réchauffé à la vapeur, on dirait qu'il sort du marché de Dabou."</p>
+        <p class="font-bold text-ebrie-blue text-xs mt-4">— Jean-Marc B., Paris / Marcory</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-ebrie-gold text-sm mb-2">★★★★★</div>
+        <p class="text-sm text-slate-700 italic">"Nous commandons 50 kg chaque semaine pour notre restaurant. Régularité irréprochable, pesée exacte et service client ultra réactif."</p>
+        <p class="font-bold text-ebrie-blue text-xs mt-4">— Maquis Le Baobab, Zone 4</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive FAQ -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <h2 class="font-serif text-3xl font-extrabold text-ebrie-blue text-center mb-8">Questions Fréquentes (FAQ)</h2>
+    <div class="space-y-3" id="faq-container">
+      <details class="group bg-white border border-slate-200 rounded-2xl p-5 cursor-pointer" open>
+        <summary class="font-bold text-ebrie-blue flex justify-between items-center list-none">
+          <span>Quelle est la différence entre l'Attiéké Agbodjama et le Petit Grain ?</span>
+          <span class="text-ebrie-gold font-extrabold text-xl group-open:rotate-45 transition">+</span>
+        </summary>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+          L'<strong>Agbodjama</strong> possède de gros grains bien ronds, très tendres et légèrement sucrés, traditionnellement réservé aux grandes occasions et au poisson braisé. Le <strong>Petit Grain</strong> a une semoule plus fine et légère, idéale au quotidien et pour accompagner les sauces ou le garba.
+        </p>
+      </details>
+
+      <details class="group bg-white border border-slate-200 rounded-2xl p-5 cursor-pointer">
+        <summary class="font-bold text-ebrie-blue flex justify-between items-center list-none">
+          <span>Puis-je voyager en avion avec vos sachets sous vide ?</span>
+          <span class="text-ebrie-gold font-extrabold text-xl group-open:rotate-45 transition">+</span>
+        </summary>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+          Oui ! Nos sachets sous vide haute barrière sont thermo-scellés et étiquetés avec la composition et la date de fabrication. Ils bloquent totalement l'humidité et les odeurs, et passent sans problème les contrôles douaniers.
+        </p>
+      </details>
+
+      <details class="group bg-white border border-slate-200 rounded-2xl p-5 cursor-pointer">
+        <summary class="font-bold text-ebrie-blue flex justify-between items-center list-none">
+          <span>Votre attiéké contient-il des additifs ou conservateurs ?</span>
+          <span class="text-ebrie-gold font-extrabold text-xl group-open:rotate-45 transition">+</span>
+        </summary>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+          Absolument aucun. Nos ingrédients se limitent à 100% de manioc frais, un ferment naturel de manioc et une touche d'huile de palme non raffinée selon la recette choisie.
+        </p>
+      </details>
+
+      <details class="group bg-white border border-slate-200 rounded-2xl p-5 cursor-pointer">
+        <summary class="font-bold text-ebrie-blue flex justify-between items-center list-none">
+          <span>Quels sont les horaires de livraison et de service client ?</span>
+          <span class="text-ebrie-gold font-extrabold text-xl group-open:rotate-45 transition">+</span>
+        </summary>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+          Notre atelier et nos livreurs opèrent du <strong>Lundi au Dimanche de 07h30 à 20h30</strong>. Toute commande passée après 17h00 peut être livrée le soir même (selon zone) ou dès 08h00 le lendemain matin.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-ebrie-blueDark text-slate-300 border-t border-ebrie-blueLight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-lg bg-ebrie-gold flex items-center justify-center text-ebrie-blue font-serif font-extrabold text-xl">É</div>
+          <span class="font-serif font-bold text-xl text-white">L'Or d'Ébrié</span>
+        </div>
+        <p class="text-xs leading-relaxed text-slate-400">
+          La référence de l'attiéké artisanal ivoirien en ligne. Qualité export, hygiène certifiée et livraison rapide à Abidjan et à l'international.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">Navigation</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#boutique" class="hover:text-ebrie-gold">Notre Boutique</a></li>
+          <li><a href="#savoir-faire" class="hover:text-ebrie-gold">Processus de Fabrication</a></li>
+          <li><a href="#conservation" class="hover:text-ebrie-gold">Guide de Conservation</a></li>
+          <li><a href="#livraison" class="hover:text-ebrie-gold">Zones & Tarifs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">Contact & Atelier</h4>
+        <ul class="space-y-2 text-xs">
+          <li>📍 Atelier : Route de Dabou / Point relais Cocody Angré</li>
+          <li>📞 Téléphone / WhatsApp : +225 07 00 00 00 00</li>
+          <li>✉️ Email : commande@lordebrie.ci</li>
+          <li>🕒 Ouvert 7j/7 : 07h30 - 20h30</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">Engagements Qualité</h4>
+        <ul class="space-y-2 text-xs">
+          <li>✅ Pesée garantie au gramme près</li>
+          <li>✅ Remboursé ou échangé si non satisfait</li>
+          <li>✅ Paiement sécurisé Mobile Money</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-slate-400">
+      © 2026 L'Or d'Ébrié — Tous droits réservés • Fait avec passion en Côte d'Ivoire 🇨🇮
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart & Checkout Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <!-- Cart Header -->
+      <div class="bg-ebrie-blue text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-ebrie-gold">Votre Panier</h3>
+          <p class="text-xs text-slate-300">Livraison gratuite dès 15 000 FCFA</p>
+        </div>
+        <button onclick="toggleCart()" class="text-white hover:text-ebrie-gold text-2xl font-bold cursor-pointer">&times;</button>
+      </div>
+
+      <!-- Cart Body -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <div id="cart-items" class="space-y-4">
+          <!-- Cart items rendered here -->
+        </div>
+
+        <!-- Delivery Zone Selector inside Cart -->
+        <div id="checkout-form" class="hidden border-t border-slate-200 pt-5 space-y-4">
+          <h4 class="font-bold text-ebrie-blue text-sm uppercase tracking-wide">Informations de livraison</h4>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nom & Prénom *</label>
+            <input type="text" id="cust-name" placeholder="Ex: Kouamé Aya" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-ebrie-blue">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Téléphone / WhatsApp *</label>
+            <input type="tel" id="cust-phone" placeholder="Ex: 07 08 09 10 11" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-ebrie-blue">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Zone de livraison *</label>
+            <select id="delivery-zone" onchange="renderCart()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-ebrie-blue">
+              <option value="1000">Zone 1 : Cocody, Plateau, Marcory, Treichville (1 000 FCFA)</option>
+              <option value="1500">Zone 2 : Yopougon, Abobo, Koumassi, Port-Bouët (1 500 FCFA)</option>
+              <option value="2000">Zone 3 : Bingerville, Grand-Bassam, Anyama (2 000 FCFA)</option>
+              <option value="0">Retrait sur place à Cocody Angré (Gratuit)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Précision d'adresse / Repère *</label>
+            <input type="text" id="cust-address" placeholder="Ex: Angré 8e tranche, près de la pharmacie..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-ebrie-blue">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Mode de paiement</label>
+            <select id="payment-method" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-ebrie-blue">
+              <option value="Espèces à la livraison">💵 Espèces à la livraison</option>
+              <option value="Wave CI">📱 Wave CI</option>
+              <option value="Orange Money">🟠 Orange Money</option>
+              <option value="MTN MoMo">🟡 MTN MoMo</option>
+              <option value="Moov Money">🔵 Moov Money</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Footer -->
+      <div id="cart-footer" class="border-t border-slate-200 bg-ebrie-cream p-6 space-y-3 hidden">
+        <div class="flex justify-between text-sm text-slate-600">
+          <span>Sous-total produits</span>
+          <span id="cart-subtotal" class="font-bold text-slate-800">0 FCFA</span>
+        </div>
+        <div class="flex justify-between text-sm text-slate-600">
+          <span>Frais de livraison</span>
+          <span id="cart-shipping" class="font-bold text-ebrie-blue">1 000 FCFA</span>
+        </div>
+        <div class="flex justify-between text-lg font-extrabold text-ebrie-blue pt-2 border-t border-slate-200">
+          <span>Total à payer</span>
+          <span id="cart-total">0 FCFA</span>
+        </div>
+        <button onclick="submitOrder()" class="w-full bg-ebrie-gold hover:bg-ebrie-goldHover text-ebrie-blue font-extrabold py-3.5 rounded-xl shadow-md transition cursor-pointer">
+          Valider ma commande
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center space-y-5 shadow-2xl border-2 border-ebrie-gold">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-3xl font-bold">✓</div>
+      <h3 class="font-serif text-2xl font-extrabold text-ebrie-blue">Commande Confirmée !</h3>
+      <p id="order-summary-text" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="bg-ebrie-goldLight p-4 rounded-xl text-xs text-ebrie-blue font-semibold">
+        Numéro de suivi : <span id="order-ref" class="font-extrabold"></span><br>
+        Notre équipe vous appelle dans moins de 10 minutes pour confirmer le départ du livreur.
+      </div>
+      <div class="flex flex-col gap-2">
+        <a id="whatsapp-order-link" href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm transition">
+          📲 Envoyer le récapitulatif sur WhatsApp
+        </a>
+        <button onclick="closeModal()" class="bg-ebrie-blue text-white font-bold py-3 rounded-xl text-sm cursor-pointer">
+          Continuer ma visite
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-ebrie-blue text-ebrie-gold border border-ebrie-gold px-5 py-3 rounded-xl shadow-xl text-sm font-bold opacity-0 pointer-events-none transition-opacity duration-300">
+    Produit ajouté au panier !
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 'agbodjama',
+        name: "Attiéké Agbodjama Royal",
+        category: "frais",
+        badge: "Gros Grains • Premium",
+        desc: "Grains généreux, tendres et parfumés. Le choix numéro 1 pour le poisson braisé et les réceptions.",
+        shelfLife: "4 jours frais / 6 mois congelé",
+        variants: [
+          { label: "500g", price: 800 },
+          { label: "1 kg", price: 1500 },
+          { label: "5 kg", price: 7000 }
+        ]
+      },
+      {
+        id: 'petit-grain',
+        name: "Attiéké Petit Grain Tradition",
+        category: "frais",
+        badge: "Fin & Léger",
+        desc: "Semoule fine et aérienne, idéale au quotidien avec du poulet braisé, du kedjenou ou de l'avocat.",
+        shelfLife: "4 jours frais / 6 mois congelé",
+        variants: [
+          { label: "500g", price: 700 },
+          { label: "1 kg", price: 1300 },
+          { label: "5 kg", price: 6000 }
+        ]
+      },
+      {
+        id: 'special-garba',
+        name: "Attiéké Spécial Garba",
+        category: "frais",
+        badge: "Texture Ferme",
+        desc: "Grains légèrement plus fermes qui absorbent parfaitement l'huile de friture du thon et le piment frais.",
+        shelfLife: "4 jours frais",
+        variants: [
+          { label: "1 kg", price: 1200 },
+          { label: "5 kg", price: 5500 },
+          { label: "10 kg", price: 10500 }
+        ]
+      },
+      {
+        id: 'sous-vide-voyage',
+        name: "Attiéké Sous Vide Spécial Voyage",
+        category: "voyage",
+        badge: "✈️ Homologué Bagage Soute",
+        desc: "Compressé et scellé sous vide haute barrière. Zéro odeur, se conserve 3 semaines hors frigo et 12 mois au frais.",
+        shelfLife: "3 semaines ambiant / 12 mois frais",
+        variants: [
+          { label: "1 kg Sous Vide", price: 2000 },
+          { label: "3 kg Sous Vide", price: 5800 },
+          { label: "5 kg Sous Vide", price: 9500 }
+        ]
+      },
+      {
+        id: 'deshydrate',
+        name: "Attiéké Déshydraté Longue Conservation",
+        category: "voyage",
+        badge: "🌍 Spécial Diaspora (12 mois)",
+        desc: "Séché à basse température pour préserver les nutriments. Réhydratation rapide en 5 minutes à la vapeur ou micro-ondes.",
+        shelfLife: "12 mois à température ambiante",
+        variants: [
+          { label: "1 kg Sec (=2,2kg cuit)", price: 2500 },
+          { label: "5 kg Sec", price: 11500 }
+        ]
+      },
+      {
+        id: 'pack-famille',
+        name: "Pack Famille & Maquis (10 kg)",
+        category: "packs",
+        badge: "🔥 Économisez 2 000 FCFA",
+        desc: "10 sachets de 1 kg (mix Agbodjama et Petit Grain au choix) + 1 bouteille d'huile rouge artisanale offerte.",
+        shelfLife: "Conditionnement individuel 1kg",
+        variants: [
+          { label: "Pack 10 kg", price: 13000 },
+          { label: "Pack Pro 25 kg", price: 30000 }
+        ]
+      }
+    ];
+
+    let cart = [];
+    let selectedVariants = {};
+
+    // Initialize default variants
+    products.forEach(p => { selectedVariants[p.id] = 0; });
+
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('product-grid');
+      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(product => {
+        const currentVariantIdx = selectedVariants[product.id] || 0;
+        const currentVariant = product.variants[currentVariantIdx];
+
+        return `
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl transition flex flex-col justify-between overflow-hidden">
+            <div>
+              <!-- Card Top Banner -->
+              <div class="bg-gradient-to-r from-ebrie-blue to-ebrie-blueLight p-5 text-white relative">
+                <span class="inline-block bg-ebrie-gold text-ebrie-blue text-[11px] font-extrabold px-3 py-1 rounded-full uppercase">
+                  ${product.badge}
+                </span>
+                <h3 class="font-serif text-xl font-bold mt-3">${product.name}</h3>
+                <p class="text-[11px] text-ebrie-gold mt-1">⏱️ Conservation : ${product.shelfLife}</p>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-6 space-y-4">
+                <p class="text-sm text-slate-600 leading-relaxed">${product.desc}</p>
+
+                <!-- Variant Pills -->
+                <div>
+                  <span class="text-xs font-bold text-slate-500 block mb-2">Choisir le format :</span>
+                  <div class="flex flex-wrap gap-2">
+                    ${product.variants.map((v, idx) => `
+                      <button onclick="selectVariant('${product.id}', ${idx}, '${filter}')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${idx === currentVariantIdx ? 'bg-ebrie-blue text-ebrie-gold border-ebrie-blue' : 'bg-ebrie-cream text-ebrie-blue border-slate-300 hover:border-ebrie-blue'}">
+                        ${v.label}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="px-6 py-4 bg-ebrie-cream border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] text-slate-500 block">Prix TTC</span>
+                <span class="text-xl font-extrabold text-ebrie-blue">${currentVariant.price.toLocaleString('fr-FR')} FCFA</span>
+              </div>
+              <button onclick="addToCart('${product.id}', '${product.name.replace(/'/g, "\'")}', ${currentVariant.price}, '${currentVariant.label}')"
+                class="bg-ebrie-gold hover:bg-ebrie-goldHover text-ebrie-blue font-extrabold px-4 py-2.5 rounded-xl text-sm shadow-xs transition cursor-pointer">
+                + Ajouter
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectVariant(productId, variantIdx, currentFilter) {
+      selectedVariants[productId] = variantIdx;
+      renderProducts(currentFilter);
+    }
+
+    function filterProducts(category, btnElement) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-ebrie-blue', 'text-ebrie-gold');
+        btn.classList.add('bg-white', 'text-ebrie-blue', 'border', 'border-slate-200');
+      });
+      btnElement.classList.remove('bg-white', 'text-ebrie-blue', 'border', 'border-slate-200');
+      btnElement.classList.add('bg-ebrie-blue', 'text-ebrie-gold');
+      renderProducts(category);
+    }
+
+    function addToCart(id, name, price, variant) {
+      const key = `${id}-${variant}`;
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ key, name, price, variant, qty: 1 });
+      }
+      updateCartBadge();
+      renderCart();
+      showToast(`✓ ${name} (${variant}) ajouté !`);
+    }
+
+    function updateQty(key, delta) {
+      const index = cart.findIndex(item => item.key === key);
+      if (index > -1) {
+        cart[index].qty += delta;
+        if (cart[index].qty <= 0) {
+          cart.splice(index, 1);
+        }
+      }
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateCartBadge() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count').textContent = totalItems;
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items');
+      const form = document.getElementById('checkout-form');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <div class="text-4xl">🧺</div>
+            <p class="font-bold text-ebrie-blue">Votre panier est vide</p>
+            <p class="text-xs text-slate-500">Ajoutez nos variétés d'attiéké frais ou sous vide depuis la boutique.</p>
+          </div>
+        `;
+        form.classList.add('hidden');
+        footer.classList.add('hidden');
+        return;
+      }
+
+      form.classList.remove('hidden');
+      footer.classList.remove('hidden');
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-3 bg-ebrie-cream p-3.5 rounded-2xl border border-slate-200">
+          <div>
+            <h4 class="font-bold text-sm text-ebrie-blue">${item.name}</h4>
+            <p class="text-xs text-slate-500">Format : ${item.variant} • ${item.price.toLocaleString('fr-FR')} FCFA</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="updateQty('${item.key}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-ebrie-blue cursor-pointer">-</button>
+            <span class="text-sm font-extrabold w-5 text-center">${item.qty}</span>
+            <button onclick="updateQty('${item.key}', 1)" class="w-7 h-7 rounded-lg bg-ebrie-blue text-ebrie-gold font-bold cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const selectedShipping = parseInt(document.getElementById('delivery-zone').value, 10);
+      const shipping = subtotal >= 15000 ? 0 : selectedShipping;
+      const total = subtotal + shipping;
+
+      document.getElementById('cart-subtotal').textContent = `${subtotal.toLocaleString('fr-FR')} FCFA`;
+      document.getElementById('cart-shipping').textContent = shipping === 0 ? 'OFFERTE 🎉' : `${shipping.toLocaleString('fr-FR')} FCFA`;
+      document.getElementById('cart-total').textContent = `${total.toLocaleString('fr-FR')} FCFA`;
+    }
+
+    function toggleCart() {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.toggle('hidden');
+      renderCart();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2200);
+    }
+
+    function submitOrder() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const payment = document.getElementById('payment-method').value;
+      const zoneSelect = document.getElementById('delivery-zone');
+      const zoneText = zoneSelect.options[zoneSelect.selectedIndex].text;
+
+      if (!name || !phone || !address) {
+        alert("Veuillez remplir votre nom, votre numéro de téléphone et votre adresse de livraison.");
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const shipping = subtotal >= 15000 ? 0 : parseInt(zoneSelect.value, 10);
+      const total = subtotal + shipping;
+      const orderRef = "EBR-" + Math.floor(100000 + Math.random() * 900000);
+
+      const itemsList = cart.map(i => `- ${i.qty}x ${i.name} (${i.variant})`).join('%0A');
+      const waText = `Bonjour L'Or d'Ébrié ! Je valide ma commande *${orderRef}* :%0A${itemsList}%0A*Total :* ${total.toLocaleString('fr-FR')} FCFA%0A*Client :* ${name} (${phone})%0A*Adresse :* ${address}%0A*Paiement :* ${payment}`;
+
+      document.getElementById('order-ref').textContent = orderRef;
+      document.getElementById('order-summary-text').innerHTML = `Merci <strong>${name}</strong> ! Votre commande d'un montant total de <strong>${total.toLocaleString('fr-FR')} FCFA</strong> (${payment}) est enregistrée pour livraison à : <em>${address}</em>.`;
+      document.getElementById('whatsapp-order-link').href = `https://wa.me/2250700000000?text=${waText}`;
+
+      toggleCart();
+      document.getElementById('order-modal').classList.remove('hidden');
+
+      cart = [];
+      updateCartBadge();
+    }
+
+    function closeModal() {
+      document.getElementById('order-modal').classList.add('hidden');
+    }
+
+    // Initial Render
+    renderProducts('all');
+  </script>
+</body>
+</html>
